@@ -1,0 +1,70 @@
+{
+  "rasi_cycle": [
+    "ไม้ใหญ่", "ไม้เล็ก", "ไฟใหญ่", "ไฟเล็ก", "ดินใหญ่",
+    "ดินเล็ก", "ทองใหญ่", "ทองเล็ก", "น้ำใหญ่", "น้ำเล็ก"
+  ],
+  "anchor": {
+    "date": "2026-02-01",
+    "rasi_index": 2,
+    "_comment": "Feb 1, 2569 BE starts at ไฟใหญ่ (index 2). Cycle is continuous across months."
+  },
+  "rasi_rules": {
+    "ไม้ใหญ่": {
+      "must_wear": ["แดงเข้ม", "ม่วงเข้ม"],
+      "forbidden": ["ขาว", "เงิน", "ทอง"],
+      "optional": ["เขียวเข้ม"]
+    },
+    "ไม้เล็ก": {
+      "must_wear": ["ชมพู", "ม่วงอ่อน", "ส้ม"],
+      "forbidden": ["ขาว"],
+      "optional": ["เขียวอ่อน"]
+    },
+    "ไฟใหญ่": {
+      "must_wear": ["น้ำตาล", "เหลืองเข้ม"],
+      "forbidden": ["ดำ", "น้ำเงิน", "เทา"],
+      "optional": ["แดงเข้ม", "ม่วงเข้ม"]
+    },
+    "ไฟเล็ก": {
+      "must_wear": ["ครีม", "เหลืองอ่อน"],
+      "forbidden": ["ฟ้า", "น้ำเงินสดใส"],
+      "optional": ["ชมพู", "ม่วงอ่อน", "ส้ม"]
+    },
+    "ดินใหญ่": {
+      "must_wear": ["ขาว", "เงิน", "ทอง"],
+      "forbidden": ["เขียวเข้ม"],
+      "optional": ["น้ำตาล", "เหลืองเข้ม"]
+    },
+    "ดินเล็ก": {
+      "must_wear": ["ขาว"],
+      "forbidden": ["เขียวอ่อน"],
+      "optional": ["ครีม", "เหลืองอ่อน"]
+    },
+    "ทองใหญ่": {
+      "must_wear": ["ดำ", "น้ำเงิน", "เทา"],
+      "forbidden": ["แดงเข้ม", "ม่วงเข้ม"],
+      "optional": ["ขาว", "เงิน", "ทอง"]
+    },
+    "ทองเล็ก": {
+      "must_wear": ["ฟ้า", "น้ำเงินสดใส"],
+      "forbidden": ["ชมพู", "ม่วงอ่อน", "ส้ม"],
+      "optional": ["ขาว"]
+    },
+    "น้ำใหญ่": {
+      "must_wear": ["เขียวเข้ม"],
+      "forbidden": ["น้ำตาล", "เหลืองเข้ม"],
+      "optional": ["ดำ", "น้ำเงิน", "เทา"]
+    },
+    "น้ำเล็ก": {
+      "must_wear": ["เขียวอ่อน"],
+      "forbidden": ["ครีม", "เหลืองอ่อน"],
+      "optional": ["ฟ้า", "น้ำเงินสดใส"]
+    }
+  },
+  "meta_rules": {
+    "cycle": "10-day continuous cycle, does NOT reset per month",
+    "forbidden_rule": "rasi[N].forbidden == rasi[(N+4) % 10].must_wear (100% match)",
+    "optional_rule": "rasi[N].optional == rasi[(N+8) % 10].must_wear, i.e. rasi[(N-2) % 10].must_wear (100% match)",
+    "element_pairs": "5 elements (ไม้/ไฟ/ดิน/ทอง/น้ำ) x 2 sizes (ใหญ่/เล็ก) = 10 rasi",
+    "opposition": "Each element opposes the one 4 steps ahead: ไม้<->ดิน, ไฟ<->ทอง, ดิน<->น้ำ, ทอง<->ไม้, น้ำ<->ไฟ"
+  }
+}
